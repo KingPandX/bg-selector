@@ -1,0 +1,19 @@
+{
+  "id": "mybgselector",
+  "name": "BG Selector",
+  "version": "1.0.0",
+  "minNoctaliaVersion": "4.7.6",
+  "author": "ghost",
+  "license": "MIT",
+  "repository": "https://github.com/yourusername/noctalia-plugins",
+  "description": "A BG-selector",
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "dependencies": {
+    "plugins": []
+  },
+  "metadata": {
+    "defaultSettings": {}
+  }
+}
