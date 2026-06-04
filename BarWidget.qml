@@ -1,8 +1,14 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import Quickshell.Io
 import qs.Commons
 import qs.Widgets
+
+import "."
+
+
+
 
 Rectangle {
   id: root
@@ -23,20 +29,55 @@ Rectangle {
   color: Style.capsuleColor
   radius: Style.radiusM
 
+  BackgroundSelectorWindow {
+    id: selectorWindow
+    visible: false
+    screen: root.screen
+  }
+
+  IpcHandler {
+    target: "plugin:mybgselector"
+
+    function toggle() {
+      if (selectorWindow.visible) {
+        selectorWindow.closeWindow()
+      } else {
+        selectorWindow.visible = true
+      }
+    }
+
+    function open() {
+      selectorWindow.visible = true
+    }
+
+    function close() {
+      if (selectorWindow.visible) {
+        selectorWindow.closeWindow()
+      }
+    }
+  }
+
+  MouseArea {
+    anchors.fill: parent
+    hoverEnabled: true
+    onClicked: {
+      if (selectorWindow.visible) {
+        selectorWindow.closeWindow()
+      } else {
+        selectorWindow.visible = true
+      }
+    }
+    cursorShape: Qt.PointingHandCursor
+  }
+
+
   RowLayout {
     id: row
     anchors.centerIn: parent
-    spacing: Style.marginS
 
     NIcon {
-      icon: "heart"
+      icon: "wallpaper" // alternatively "image" or "monitor"
       color: Color.mPrimary
-    }
-
-    NText {
-      text: "My Plugin"
-      color: Color.mOnSurface
-      pointSize: Style.fontSizeS
     }
   }
 }
